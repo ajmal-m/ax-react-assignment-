@@ -1,16 +1,25 @@
 import { Eye, EyeOff } from "lucide-react"; 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const InputField = (
-    { label , id, type, setValue, value }
+    { label , id, type, setValue, value , validator }
 ) => {
 
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState({ status: false, message: "" });
+
+    useEffect(() => {
+        if (validator) {
+            const { status, message } = validator(value);
+            setError({ status, message });
+        }
+    }, [value, validator]);
+
     return(
         <>
         <div className="relative w-64 mt-6">
             <input
-                type={ id ==='password' ? (showPassword ? 'text' : 'password') : type}
+                type={ type ==='password' ? (showPassword ? 'text' : 'password') : type}
                 id={id}
                 placeholder=" "
                 required
@@ -30,7 +39,7 @@ const InputField = (
                 {label}
             </label>
            {
-            id === "password" && (
+            type === "password" && (
                 <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
@@ -40,6 +49,9 @@ const InputField = (
                 </button>
             )
            }
+           <div className="h-[20px]">
+            { !error.status && <p className="text-[red] text-[10px]">{error.message}</p>}
+           </div>
         </div>
         </>
     )
