@@ -1,6 +1,7 @@
 import { useState } from "react";
 import InputField from "../reusable/input";
 import { Link } from "react-router-dom";
+import { inputValidators } from "../../utils/validators";
 
 const LoginForm = () => {
 
@@ -24,9 +25,9 @@ const LoginForm = () => {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                    <InputField label={'USERNAME'} id={'username'} type={'text'} value={loginData.username} setValue={updateLoginData} />
+                    <InputField label={'USERNAME'} id={'username'} type={'text'} value={loginData.username} setValue={updateLoginData} validator={inputValidators.isValidName} />
 
-                    <InputField label={'NEW PASSWORD'} id={'password'} type={'password'} value={loginData.password} setValue={updateLoginData} />
+                    <InputField label={'NEW PASSWORD'} id={'password'} type={'password'} value={loginData.password} setValue={updateLoginData} validator={inputValidators.isValidPassword} />
 
                     <div className="flex justify-center w-full mt-[16px]">
                         <button 
