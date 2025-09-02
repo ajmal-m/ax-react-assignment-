@@ -17,7 +17,7 @@ const LoginForm = () => {
 
     return(
         <>
-            <div className="w-[800px] h-[400px] bg-white flex flex-col items-center">
+            <div className="w-[300px] sm:w-[60%] h-[400px] bg-white flex flex-col items-center">
                 <div className="h-[100px] bg-[#016b5e] flex flex-col justify-center items-center w-full">
                     <h1 className="text-[33px] text-white">Login</h1>
                     <p className="text-[13px] text-white font-[400]">Sign in to continue</p>
